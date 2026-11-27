@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Leslie Ouassongo</title>
+<meta name="description" content="Portfolio de Leslie Lisette Wester OUASSONGO, élève ingénieure en DevOps &amp; SRE (1ère année).">
+<meta name="theme-color" content="#0f1623">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header id="hd">
+  <div class="wrap">
+    <nav aria-label="Navigation principale">
+      <a class="brand" href="index.html"><span class="mark">LO<img src="photo.jpg" alt="Leslie" onerror="var e=['photo.jpeg','photo.png','photo.webp'],i=+(this.dataset.i||0);if(i<e.length){this.dataset.i=i+1;this.src=e[i]}else{this.remove()}"></span>Leslie Ouassongo</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="links" id="links">
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="competences.html">Compétences</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="parcours.html">Parcours</a></li>
+        <li><a class="nav-cta on" href="contact.html">Me contacter</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="ct">
+    <div class="wrap">
+      <div class="eyebrow rv">05 · Contact</div>
+      <h1 class="title rv">Travaillons ensemble</h1>
+      <p class="sub rv">Une opportunité de stage ou d'alternance, une question, un projet ? Écrivez-moi, je réponds avec plaisir.</p>
+
+      <div class="ct-grid">
+        <div class="ct-side">
+          <a class="ct-card rv" href="https://mail.google.com/mail/?view=cm&fs=1&to=ouassongoleslie8@gmail.com" target="_blank" rel="noopener">
+            <span class="ct-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+            <span class="ct-tx"><small>Email</small><b>ouassongoleslie8@gmail.com</b></span>
+            <svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="ct-card rv" href="https://www.linkedin.com/in/leslie-lisette-wester-ouassongo-5b7455412" target="_blank" rel="noopener">
+            <span class="ct-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></span>
+            <span class="ct-tx"><small>LinkedIn</small><b>Leslie Lisette Wester Ouassongo</b></span>
+            <svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="ct-card rv" href="https://github.com/ouassongoleslie-2026" target="_blank" rel="noopener">
+            <span class="ct-ic"><svg class="ic" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            <span class="ct-tx"><small>GitHub</small><b>github.com/ouassongoleslie-2026</b></span>
+            <svg class="ic go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <div class="ct-avail rv">
+            <span class="dotg"></span>
+            <div><b>Disponible pour un stage ou une alternance</b><span>Cycle d'ingénieur DevOps &amp; SRE · Horizon University</span></div>
+          </div>
+        </div>
+
+        <form class="ct-form card rv" id="cform" novalidate>
+          <h2>Envoyer un message</h2>
+          <div class="row2">
+            <label>Nom<input id="cn" type="text" placeholder="Votre nom" autocomplete="name" required></label>
+            <label>Email<input id="ce" type="email" placeholder="vous@exemple.com" autocomplete="email" required></label>
+          </div>
+          <label>Objet<input id="cs" type="text" placeholder="Proposition de stage, question…"></label>
+          <label>Message<textarea id="cm" rows="6" placeholder="Votre message…" required></textarea></label>
+          <button class="btn primary" type="submit">Envoyer le message <svg class="ic" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></svg></button>
+          <p class="note" id="cnote">Le message s'ouvre dans Gmail, prêt à être envoyé.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+document.getElementById('cform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=cn.value.trim(),m=ce.value.trim(),s=cs.value.trim(),t=cm.value.trim(),note=document.getElementById('cnote');
+  if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){note.textContent='Merci de renseigner votre nom, un email valide et votre message.';note.className='note err';return}
+  var body=t+'\n\n— '+n+' ('+m+')';
+  var url='https://mail.google.com/mail/?view=cm&fs=1&to=ouassongoleslie8@gmail.com&su='+encodeURIComponent(s||'Contact depuis le portfolio')+'&body='+encodeURIComponent(body);
+  window.open(url,'_blank','noopener');
+  note.textContent='Gmail s\'est ouvert avec votre message : il ne reste qu\'à cliquer sur Envoyer.';note.className='note ok';
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Leslie Lisette Wester OUASSONGO</span>
+    <span><a href="#">Retour en haut ↑</a></span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
